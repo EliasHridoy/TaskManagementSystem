@@ -1,0 +1,41 @@
+﻿using Microsoft.AspNetCore.Http;
+using System;
+using System.Linq;
+using System.Security.Claims;
+using TaskManagement.Application.Interfaces;
+using TaskManagement.Domain.Enums;
+
+namespace TaskManagement.Infrastructure.Services
+{
+    public class CurrentUserService : ICurrentUserService
+    {
+        private readonly IHttpContextAccessor _httpContextAccessor;
+
+        public CurrentUserService(IHttpContextAccessor httpContextAccessor)
+        {
+            _httpContextAccessor = httpContextAccessor;
+        }
+
+        public int? UserId
+        {
+            get
+            {
+                var userIdClaim = _httpContextAccessor.HttpContext?.User?.FindFirst("UserId")?.Value;
+                return int.TryParse(userIdClaim, out var userId) ? userId : null;
+            }
+        }
+
+        public string Email => _httpContextAccessor.HttpContext?.User?.FindFirst(ClaimTypes.Email)?.Value;
+
+        public UserRole? Role
+        {
+            get
+            {
+                var roleClaim = _httpContextAccessor.HttpContext?.User?.FindFirst("Role")?.Value;
+                return Enum.TryParse<UserRole>(roleClaim, out var role) ? role : null;
+            }
+        }
+
+        public bool IsAuthenticated => _httpContextAccessor.HttpContext?.User?.Identity?.IsAuthenticated ?? false;
+    }
+}
