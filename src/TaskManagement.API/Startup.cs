@@ -43,7 +43,6 @@ namespace TaskManagement.API
                     fv.RegisterValidatorsFromAssemblyContaining<LoginValidator>();
                     fv.RegisterValidatorsFromAssemblyContaining<TaskManagement.Application.Validators.Teams.CreateTeamValidator>();
                     fv.RegisterValidatorsFromAssemblyContaining<TaskManagement.Application.Validators.Tasks.CreateTaskValidator>();
-                    fv.RegisterValidatorsFromAssemblyContaining<LoginValidator>();
                     fv.ImplicitlyValidateChildProperties = true;
                 });
 
